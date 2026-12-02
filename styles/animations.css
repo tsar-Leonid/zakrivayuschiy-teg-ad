@@ -9,3 +9,130 @@
 ✦ button__text — для обозначения текстового элемента внутри кнопки
 
 */
+
+/* 
+   АНИМАЦИИ СЕРДЦА
+   Четыре слоя SVG: contour (контур), main-body (тело), core (сердцевина)
+   и sparks (искры). Первые три сгруппированы в .heart и масштабируются
+   вместе, искры в группу не входят.
+ */
+
+/* Габариты и точка масштабирования */
+.like-icon {
+  inline-size: 36px;
+  block-size: 33px;
+  /* искры выходят за viewBox — иначе они обрежутся */
+  overflow: visible;
+  transform-origin: center;
+}
+
+/* fill-box меняет систему координат: точка отсчёта считается от рамки
+   самой группы, а не от начала холста SVG. Без него сердце «уедет». */
+.like-icon .heart {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/*
+   1. СОСТОЯНИЕ ПО УМОЛЧАНИЮ
+   Контур виден, тело и сердцевина прозрачны, искры скрыты. */
+.contour {
+  fill: var(--heart-line);
+  transition: fill 0.1s linear;
+}
+
+.core {
+  fill: transparent;
+  /* задержка нужна, чтобы при уходе курсора сердцевина гасла ПОСЛЕ тела */
+  transition: fill 0.3s linear 0.03s;
+}
+
+.main-body {
+  fill: transparent;
+  transition: fill 0.3s linear;
+}
+
+.sparks {
+  fill: var(--heart-flood);
+  opacity: 0;
+}
+
+/* 
+   2. НАВЕДЕНИЕ
+   Сначала закрашивается сердцевина, через 0.05s — тело.
+ */
+.like-icon:hover .core {
+  fill: var(--heart-hover);
+  transition-delay: 0s;
+}
+
+.like-icon:hover .main-body {
+  fill: var(--heart-hover);
+  transition-delay: 0.05s;
+}
+
+/* 
+   3. НАЖАТИЕ И ЛАЙК
+   Те же тайминги, что при наведении, но цвет — акцентный красный.
+   is-liked ставит скрипт like.js.
+ */
+.like-icon:active .core,
+.like-icon.is-liked .core {
+  fill: var(--heart-flood);
+  transition-delay: 0s;
+}
+
+.like-icon:active .main-body,
+.like-icon.is-liked .main-body {
+  fill: var(--heart-flood);
+  transition-delay: 0.05s;
+}
+
+/* контур подключается последним — своя длительность и задержка */
+.like-icon.is-liked .contour {
+  fill: var(--heart-flood);
+  transition: fill 0.3s linear 0.06s;
+}
+
+/* 
+   4. КЕЙФРЕЙМЫ
+   Масштаб стартует через 0.1s, искры — через 0.3s. Оба однократные.
+ */
+
+/* сердце увеличивается и возвращается к исходному размеру */
+.like-icon.is-liked .heart {
+  animation: heart-beat 0.3s ease-in 0.1s 1;
+}
+
+/* искры вспыхивают и гаснут */
+.like-icon.is-liked .sparks {
+  animation: spark-flash 0.3s ease-in 0.3s 1;
+}
+
+@keyframes heart-beat {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.25);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes spark-flash {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}

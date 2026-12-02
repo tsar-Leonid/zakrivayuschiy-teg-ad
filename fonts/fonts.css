@@ -1,1 +1,23 @@
-/* В этом файле вы импортируете все шрифты для сайта. Один из них вариативный и требует особенной настройки */
+/* 
+   ПОДКЛЮЧЕНИЕ ШРИФТОВ
+   Inter — вариативный: вес задаётся диапазоном, а конкретные значения
+   выбираются через font-variation-settings в style.css.
+   PressStart2P — статичный, одно начертание.              */
+@font-face {
+  font-family: "Inter";
+  src:
+    url("./Inter-Variable.woff2") format("woff2") tech(variations),
+    url("./Inter-Variable.woff2") format("woff2 supports variations"),
+    url("./Inter-Variable.woff2") format("woff2-variations");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PressStart2P";
+  src: url("./PressStart2P-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

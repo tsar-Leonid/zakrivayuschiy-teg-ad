@@ -1,18 +1,244 @@
 <!DOCTYPE html>
 <html lang="ru">
   <head>
+    <!-- Кодировка и масштаб: без этих двух строк мобильный браузер отрисует страницу в 980px -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Закрывающий тег</title>
+    <title>Закрывающий тег — путь по спринтам</title>
+
+    <!-- Фавиконки: три файла под три сценария браузера -->
+    <link rel="icon" href="./images/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./images/mobile-icon.png" />
+
+    <!-- Стили строго по порядку: шрифты, переменные, сброс, основные, анимации -->
     <link rel="stylesheet" href="./fonts/fonts.css" />
     <link rel="stylesheet" href="./styles/variables.css" />
     <link rel="stylesheet" href="./styles/globals.css" />
     <link rel="stylesheet" href="./styles/style.css" />
     <link rel="stylesheet" href="./styles/animations.css" />
   </head>
+
   <body class="page">
-    <header class="header"></header>
-    <main></main>
+    <!-- ШАПКА: рамка с логотипом. &lt; и &gt; — мнемоники, иначе браузер съест разметку -->
+    <header class="top">
+      <div class="top__frame">
+        <h1 class="top__title">&lt;/HTML&gt;</h1>
+        <p class="top__subtitle">закрывающий тег</p>
+      </div>
+    </header>
+
+    <!-- ЛЕНТА КАРТОЧЕК: каждая статья — независимый блок контента -->
+    <main class="feed">
+      <!-- 1. Фритрек: до первой строчки кода -->
+      <article class="entry">
+        <h2 class="entry__heading">Фритрек и нулевой спринт: Подготовка к работе</h2>
+        <figure class="entry__media">
+          <img class="entry__img entry__img--start" src="./images/card-1.jpg" alt="Пиксельный пейзаж: рассвет над лесом" loading="lazy" />
+          <figcaption class="entry__tag">старт</figcaption>
+        </figure>
+        <div class="entry__body">
+          <p>Это было самое начало пути. На этом этапе важно было проникнуться основами и настроиться на учёбу. И, возможно, подумать, как новые знания могут повлиять на ваше будущее.</p>
+          <p>Здесь место для ваших воспоминаний о начале обучения.</p>
+          <div class="entry__actions">
+            <button class="card__icon-button" type="button" aria-label="Поставить лайк">
+              <svg class="like-icon" viewBox="0 0 39 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                <g class="heart">
+                  <path class="contour" d="M12 6H9V9H12V6ZM15 6H12V9H15V6ZM9 9H6V12H9V9ZM9 12H6V15H9V12ZM9 15H6V18H9V15ZM18 6H15V9H18V6ZM12 18H9V21H12V18ZM15 21H12V24H15V21ZM18 24H15V27H18V24ZM27 6H30V9H27V6ZM24 6H27V9H24V6ZM30 9H33V12H30V9ZM30 12H33V15H30V12ZM30 15H33V18H30V15ZM21 6H24V9H21V6ZM27 18H30V21H27V18ZM24 21H27V24H24V21ZM21 24H24V27H21V24ZM21 27H18V30H21V27ZM21 9H18V12H21V9Z" />
+                  <path class="main-body" d="M12 9H9V12H12V9ZM15 12H12V15H15V12ZM18 9H15V12H18V9ZM12 15H9V18H12V15ZM15 15H12V18H15V15ZM15 18H12V21H15V18ZM18 12H15V15H18V12ZM18 21H15V24H18V21ZM18 18H15V21H18V18ZM27 9H30V12H27V9ZM24 9H27V12H24V9ZM27 12H30V15H27V12ZM24 12H27V15H24V12ZM21 9H24V12H21V9ZM27 15H30V18H27V15ZM24 15H27V18H24V15ZM24 18H27V21H24V18ZM21 12H24V15H21V12ZM21 21H24V24H21V21ZM21 18H24V21H21V18ZM21 21H18V24H21V21ZM21 24H18V27H21V24Z" />
+                  <path class="core" d="M18 15H15V18H18V15ZM21 15H24V18H21V15ZM21 15H18V18H21V15ZM21 12H18V15H21V12ZM21 18H18V21H21V18Z" />
+                </g>
+                <path class="sparks" d="M36 13H39V16H36V13ZM27 27H30V30H27V27ZM18 33H21V36H18V33ZM9 27H12V30H9V27ZM24 0H27V3H24V0ZM33 3H36V6H33V3ZM3 3H6V6H3V3ZM12 0H15V3H12V0ZM0 13H3V16H0V13Z" />
+              </svg>
+            </button>
+            <button class="button card__like-button" type="button">
+              <span class="button__text">Like</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Первый спринт: чистый лист -->
+      <article class="entry">
+        <h2 class="entry__heading">1 спринт: Я — чистый лист</h2>
+        <figure class="entry__media">
+          <img class="entry__img entry__img--hope" src="./images/card-2.jpg" alt="Пиксельный пейзаж: пустая комната с окном" loading="lazy" />
+          <figcaption class="entry__tag">надежда</figcaption>
+        </figure>
+        <div class="entry__body">
+          <p>На первых этапах мы работали со страхами и сомнениями, которые часто испытывают новички. Один из них — страх перед чистым листом. Это, конечно же, намного сложнее, чем боязнь куска бумаги.</p>
+          <p>Здесь место для ваших воспоминаний о начале первого спринта.</p>
+          <div class="entry__actions">
+            <button class="card__icon-button" type="button" aria-label="Поставить лайк">
+              <!-- тот же <svg class="like-icon">…</svg>, что в карточке 1 -->
+            </button>
+            <button class="button card__like-button" type="button">
+              <span class="button__text">Like</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Первый проект: сомнения -->
+      <article class="entry">
+        <h2 class="entry__heading">1 спринт: А если не получится?</h2>
+        <figure class="entry__media">
+          <img class="entry__img entry__img--doubt" src="./images/card-3.jpg" alt="Пиксельный пейзаж: туман над дорогой" loading="lazy" />
+          <figcaption class="entry__tag">сомнение</figcaption>
+        </figure>
+        <div class="entry__body">
+          <p>Первый проект — позади! Но это всё ещё самое начало пути. Радость могла быстро померкнуть и смениться ожиданием провала. Или вы, наоборот, могли вдохновиться успехами и поверить в себя.</p>
+          <p>Здесь место для ваших воспоминаний об окончании первого спринта.</p>
+          <div class="entry__actions">
+            <button class="card__icon-button" type="button" aria-label="Поставить лайк">
+              <!-- тот же <svg class="like-icon">…</svg>, что в карточке 1 -->
+            </button>
+            <button class="button card__like-button" type="button">
+              <span class="button__text">Like</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Второй спринт: погоня за идеалом -->
+      <article class="entry">
+        <h2 class="entry__heading">2 спринт: Погоня за идеалом</h2>
+        <figure class="entry__media">
+          <img class="entry__img entry__img--ideal" src="./images/card-4.jpg" alt="Пиксельный пейзаж: город из одинаковых домов" loading="lazy" />
+          <figcaption class="entry__tag">идеал</figcaption>
+        </figure>
+        <div class="entry__body">
+          <p>На этом этапе вы уже достаточно разбирались в основах вёрстки, чтобы понять, как много ещё впереди. Вы могли попытаться погнаться за идеалом и понять, что он недостижим.</p>
+          <p>Здесь место для ваших воспоминаний о начале второго спринта.</p>
+          <div class="entry__actions">
+            <button class="card__icon-button" type="button" aria-label="Поставить лайк">
+              <!-- тот же <svg class="like-icon">…</svg>, что в карточке 1 -->
+            </button>
+            <button class="button card__like-button" type="button">
+              <span class="button__text">Like</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Те, кто рядом -->
+      <article class="entry">
+        <h2 class="entry__heading">2 спринт: О тех, кто рядом</h2>
+        <figure class="entry__media">
+          <img class="entry__img entry__img--support" src="./images/card-5.jpg" alt="Пиксельный пейзаж: два человека на скамейке" loading="lazy" />
+          <figcaption class="entry__tag">поддержка</figcaption>
+        </figure>
+        <div class="entry__body">
+          <p>Всё это время вы были не одиноки. Вас окружали одногруппники, команда сопровождения и просто близкие люди, которым можно пожаловаться, если очередной макет просто так не поддавался.</p>
+          <p>Здесь место для ваших воспоминаний об окончании второго спринта.</p>
+          <div class="entry__actions">
+            <button class="card__icon-button" type="button" aria-label="Поставить лайк">
+              <!-- тот же <svg class="like-icon">…</svg>, что в карточке 1 -->
+            </button>
+            <button class="button card__like-button" type="button">
+              <span class="button__text">Like</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. Третий спринт: обходные пути -->
+      <article class="entry">
+        <h2 class="entry__heading">3 спринт: Обходные стратегии</h2>
+        <figure class="entry__media">
+          <img class="entry__img entry__img--search" src="./images/card-6.jpg" alt="Пиксельный пейзаж: лабиринт из дорог" loading="lazy" />
+          <figcaption class="entry__tag">поиск</figcaption>
+        </figure>
+        <div class="entry__body">
+          <p>На этом курсе вы постоянно решали разные задачи. В какой-то момент вам могло показаться, что решения просто иссякли. Значит, пришло время посмотреть на задачу под другим углом.</p>
+          <p>Здесь место для ваших воспоминаний о начале третьего спринта.</p>
+          <div class="entry__actions">
+            <button class="card__icon-button" type="button" aria-label="Поставить лайк">
+              <!-- тот же <svg class="like-icon">…</svg>, что в карточке 1 -->
+            </button>
+            <button class="button card__like-button" type="button">
+              <span class="button__text">Like</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. Усталость и концентрация -->
+      <article class="entry">
+        <h2 class="entry__heading">3 спринт: Когда опускаются руки</h2>
+        <figure class="entry__media">
+          <img class="entry__img entry__img--tired" src="./images/card-7.jpg" alt="Пиксельный пейзаж: ночная улица с фонарями" loading="lazy" />
+          <figcaption class="entry__tag">усталость</figcaption>
+        </figure>
+        <div class="entry__body">
+          <p>Во время учёбы часто возникает чувство, когда не знаешь, за что хвататься. Вроде и проектную пора сдавать, и задачи хочется порешать, и в теории получше разобраться, и жизнь не забыть пожить.</p>
+          <p>Здесь место для ваших воспоминаний об окончании третьего спринта.</p>
+          <div class="entry__actions">
+            <button class="card__icon-button" type="button" aria-label="Поставить лайк">
+              <!-- тот же <svg class="like-icon">…</svg>, что в карточке 1 -->
+            </button>
+            <button class="button card__like-button" type="button">
+              <span class="button__text">Like</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8. Сейчас я здесь -->
+      <article class="entry">
+        <h2 class="entry__heading">«Сейчас я здесь»</h2>
+        <figure class="entry__media">
+          <img class="entry__img entry__img--here" src="./images/card-8.jpg" alt="Пиксельный пейзаж: вершина холма и горизонт" loading="lazy" />
+          <figcaption class="entry__tag">здесь</figcaption>
+        </figure>
+        <div class="entry__body">
+          <p>Сейчас вы уже очень много знаете о вёрстке. Но это только начало. Вёрстка — это целый мир, и этот мир постоянно меняется. Познать его полностью не получится, но это тот случай, когда важен сам процесс познания.</p>
+          <p>Здесь место, чтобы остановиться, подумать и написать, что вы чувствуете в этой точке пути.</p>
+          <div class="entry__actions">
+            <button class="card__icon-button" type="button" aria-label="Поставить лайк">
+              <!-- тот же <svg class="like-icon">…</svg>, что в карточке 1 -->
+            </button>
+            <button class="button card__like-button" type="button">
+              <span class="button__text">Like</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ПОДВАЛ: кнопка открытия окна.
+         showModal() переводит dialog в модальный режим — только тогда
+         появляется ::backdrop и затемнение фона -->
+    <footer class="footer">
+      <button
+        class="button button--save"
+        type="button"
+        onclick="document.getElementById('modal').showModal()"
+        aria-controls="modal"
+      >
+        <svg class="button__icon" viewBox="0 0 16 16" aria-hidden="true">
+          <use href="./svg/floppy.svg#floppy"></use>
+        </svg>
+        <span class="button__text">Сохранить на память</span>
+      </button>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО: скрыто по умолчанию, открывается методом showModal() -->
+    <dialog class="modal" id="modal" aria-labelledby="modal-title">
+      <svg class="button__icon modal__icon" viewBox="0 0 16 16" aria-hidden="true">
+        <use href="./svg/floppy.svg#floppy"></use>
+      </svg>
+      <h2 class="modal__title" id="modal-title">Вставьте дискету, чтобы продолжить</h2>
+      <!-- form method="dialog" — встроенный механизм: отправка формы
+           закрывает окно, JavaScript для кнопки «ОК» не нужен -->
+      <form class="modal__form" method="dialog">
+        <button class="button modal__close" type="submit">
+          <span class="button__text">ОК</span>
+        </button>
+      </form>
+    </dialog>
+
+    <!-- Единственный скрипт проекта — готовый like.js из шаблона -->
     <script src="./scripts/like.js"></script>
   </body>
 </html>
